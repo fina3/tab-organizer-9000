@@ -1,5 +1,60 @@
 ## Codebase Patterns
-<!-- Reusable patterns will be added here as we discover them -->
+- Chrome extension uses Manifest V3 with service worker (background.js)
+- Popup communicates with background via chrome.runtime.sendMessage/onMessage
+- Message listener must return true for async responses
+- URL matching is case-insensitive using toLowerCase()
+- Handle chrome:// and chrome-extension:// URLs as edge cases
 
+---
+
+## 2026-01-30 - US-001, US-002
+- Created project folder structure: tab-organizer/
+- Created manifest.json with Manifest V3, tabs permission, keyboard shortcut
+- Created popup/popup.html with organize button
+- Created placeholder CSS and JS files
+- Files changed: manifest.json, background.js, popup/popup.html, popup/popup.css, popup/popup.js
+- **Learnings:** manifest_version must be 3, icons section added early for completeness
+---
+
+## 2026-01-30 - US-003, US-004, US-005, US-009
+- Implemented CATEGORIES array with 7 category definitions
+- Created getCategoryIndex() for URL pattern matching
+- Created organizeTabs() async function with pinned tab handling
+- Added chrome.runtime.onMessage listener for popup communication
+- Added chrome.commands.onCommand listener for keyboard shortcut
+- Edge case handling for chrome:// and empty URLs
+- Files changed: background.js
+- **Learnings:**
+  - Educational sites use multiple domains (canvas, instructure, blackboard, etc.)
+  - Must return true from onMessage listener for async response
+  - Pinned tabs should be filtered before sorting, not moved
+---
+
+## 2026-01-30 - US-006
+- Connected popup button with loading states
+- Implemented Organizing... → Done! → reset flow
+- Error handling with Error - Retry state
+- Files changed: popup/popup.js
+- **Learnings:** Use classList.add/remove for state styling
+---
+
+## 2026-01-30 - US-007
+- Applied complete CSS styling per spec
+- Dark background (#1a1a1a), Google Blue button (#4285F4)
+- Hover, active, disabled, success, error states
+- Files changed: popup/popup.css
+---
+
+## 2026-01-30 - US-008
+- Created 16x16, 48x48, 128x128 PNG icons
+- Google Blue (#4285F4) solid color
+- Files changed: icons/icon16.png, icons/icon48.png, icons/icon128.png
+- **Learnings:** Python PIL can generate simple icons quickly
+---
+
+## 2026-01-30 - US-010
+- Created README.md with installation and usage instructions
+- Documented tab sorting order and features
+- Files changed: tab-organizer/README.md
 ---
 
