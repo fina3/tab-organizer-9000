@@ -1,0 +1,5 @@
+## Codebase Patterns
+<!-- Reusable patterns will be added here as we discover them -->
+
+---
+
