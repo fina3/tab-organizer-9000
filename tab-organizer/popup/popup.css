@@ -1,5 +1,52 @@
-/* Styles will be added in Milestone 3 */
+/* Reset and base styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
 body {
   width: 200px;
+  background-color: #1a1a1a;
+  font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+.container {
   padding: 16px;
+}
+
+/* Button styles */
+#organize-btn {
+  width: 100%;
+  padding: 12px 16px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #ffffff;
+  background-color: #4285F4;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+#organize-btn:hover {
+  background-color: #3367D6;
+}
+
+#organize-btn:active {
+  background-color: #2850a7;
+}
+
+#organize-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.8;
+}
+
+/* State classes */
+#organize-btn.success {
+  background-color: #34A853;
+}
+
+#organize-btn.error {
+  background-color: #EA4335;
 }

@@ -1,6 +1,156 @@
 {
-  "project": "Tab Organizer 9000",
+  "project": "Tab Organizer Chrome Extension",
   "branchName": "main",
-  "description": "Awaiting PRD",
-  "userStories": []
+  "description": "A lightweight Chrome extension that instantly reorganizes all open tabs into a logical, predictable order with a single click.",
+  "userStories": [
+    {
+      "id": "US-001",
+      "title": "Create project folder structure and manifest.json",
+      "description": "As a developer, I need the basic extension structure so Chrome can load it.",
+      "acceptanceCriteria": [
+        "Create tab-organizer/ directory with manifest.json, background.js",
+        "Create popup/ subdirectory with popup.html, popup.css, popup.js",
+        "Create icons/ subdirectory",
+        "manifest.json uses Manifest V3 with tabs permission",
+        "manifest.json includes keyboard shortcut Alt+Shift+O"
+      ],
+      "priority": 1,
+      "passes": true,
+      "notes": "Milestone 1 - Tasks 1.1, 1.2"
+    },
+    {
+      "id": "US-002",
+      "title": "Create minimal popup HTML and placeholder files",
+      "description": "As a developer, I need the popup UI structure so the extension loads without errors.",
+      "acceptanceCriteria": [
+        "popup.html has button with id='organize-btn'",
+        "popup.html links to popup.css and popup.js",
+        "popup.css has minimal styling (width: 200px, padding: 16px)",
+        "popup.js logs 'Popup loaded' to console",
+        "background.js logs 'Background service worker loaded' to console"
+      ],
+      "priority": 2,
+      "passes": true,
+      "notes": "Milestone 1 - Tasks 1.3, 1.4"
+    },
+    {
+      "id": "US-003",
+      "title": "Define URL patterns and category detection",
+      "description": "As a developer, I need URL pattern matching so tabs can be categorized correctly.",
+      "acceptanceCriteria": [
+        "CATEGORIES array with 7 categories in priority order: Gmail, Calendar, Docs, Sheets, Slides, Drive, Educational",
+        "getCategoryIndex(url) function returns 0-6 for matches, 7 for 'Other'",
+        "Function handles empty/null URLs gracefully",
+        "Function is case-insensitive",
+        "Educational patterns include: canvas, instructure, blackboard, moodle, schoology, edpuzzle, kami"
+      ],
+      "priority": 3,
+      "passes": false,
+      "notes": "Milestone 2 - Tasks 2.1, 2.2"
+    },
+    {
+      "id": "US-004",
+      "title": "Create main organize function",
+      "description": "As a user, I want tabs to be sorted by category when I trigger organization.",
+      "acceptanceCriteria": [
+        "organizeTabs() async function queries all tabs in current window",
+        "Pinned tabs are NOT moved",
+        "Unpinned tabs sorted by category index",
+        "Active tab remains focused after organization",
+        "Function returns {success: true} or {success: false, error: message}"
+      ],
+      "priority": 4,
+      "passes": false,
+      "notes": "Milestone 2 - Task 2.3"
+    },
+    {
+      "id": "US-005",
+      "title": "Add message listener and keyboard shortcut",
+      "description": "As a user, I want to trigger organization from popup button or keyboard shortcut.",
+      "acceptanceCriteria": [
+        "chrome.runtime.onMessage listener responds to {action: 'organize'}",
+        "Listener returns true for async response",
+        "chrome.commands.onCommand listener handles 'organize-tabs' command",
+        "Both triggers call organizeTabs() function"
+      ],
+      "priority": 5,
+      "passes": false,
+      "notes": "Milestone 2 - Task 2.4"
+    },
+    {
+      "id": "US-006",
+      "title": "Connect popup button with loading states",
+      "description": "As a user, I want visual feedback when I click the organize button.",
+      "acceptanceCriteria": [
+        "Button sends {action: 'organize'} message on click",
+        "Button disabled and shows 'Organizing...' while working",
+        "Button shows 'Done!' with success class for 1 second on success",
+        "Button shows 'Error - Retry' with error class for 2 seconds on failure",
+        "Button returns to default state after feedback"
+      ],
+      "priority": 6,
+      "passes": false,
+      "notes": "Milestone 2 - Task 2.5"
+    },
+    {
+      "id": "US-007",
+      "title": "Style popup with complete CSS",
+      "description": "As a user, I want a professional-looking popup that matches the design spec.",
+      "acceptanceCriteria": [
+        "Body background: #1a1a1a, width: 200px",
+        "Button default: #4285F4 (Google Blue), hover: #3367D6",
+        "Button success state: #34A853 (Google Green)",
+        "Button error state: #EA4335 (Google Red)",
+        "Font: Segoe UI, Arial, sans-serif",
+        "Border radius: 6px on button"
+      ],
+      "priority": 7,
+      "passes": false,
+      "notes": "Milestone 3 - Task 3.1"
+    },
+    {
+      "id": "US-008",
+      "title": "Create extension icons",
+      "description": "As a user, I want to see a recognizable icon in the Chrome toolbar.",
+      "acceptanceCriteria": [
+        "icon16.png exists (16x16 pixels)",
+        "icon48.png exists (48x48 pixels)",
+        "icon128.png exists (128x128 pixels)",
+        "manifest.json references all three icon sizes",
+        "Icons are Google Blue (#4285F4) or appropriate design"
+      ],
+      "priority": 8,
+      "passes": false,
+      "notes": "Milestone 3 - Task 3.2"
+    },
+    {
+      "id": "US-009",
+      "title": "Handle edge cases (chrome:// URLs, empty tabs)",
+      "description": "As a user, I want the extension to work without errors on special tabs.",
+      "acceptanceCriteria": [
+        "getCategoryIndex handles chrome:// URLs (returns 'Other')",
+        "getCategoryIndex handles chrome-extension:// URLs (returns 'Other')",
+        "getCategoryIndex handles empty/undefined URLs",
+        "No console errors when organizing with new tab page open"
+      ],
+      "priority": 9,
+      "passes": false,
+      "notes": "Milestone 4 - Task 4.2"
+    },
+    {
+      "id": "US-010",
+      "title": "Create README documentation",
+      "description": "As a user, I need documentation to understand how to install and use the extension.",
+      "acceptanceCriteria": [
+        "README.md exists in project root",
+        "Includes installation instructions",
+        "Includes usage instructions (button and keyboard shortcut)",
+        "Lists tab sorting order",
+        "Formatted in Markdown"
+      ],
+      "priority": 10,
+      "passes": false,
+      "notes": "Milestone 5 - Task 5.3"
+    }
+  ]
 }
